@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design Fish — Motion Design</title>
+<meta name="description" content="Portfólio de motion design da Design Fish, de Davi Costa: campanhas e ofertas em movimento.">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#e3efff; --ink:#071426; --yellow:#ffd60a; --yellow-deep:#e8a100; --muted:#5b6472;
+  --accent:#0071e3; --accent2:#38bdf8; --dark:#000000; --dark2:#020a16;
+  --off:#f4f7fc; --line:rgba(29,29,31,.16); --glass:rgba(255,255,255,.62);
+  --glass-strong:rgba(255,255,255,.82); --stroke:rgba(20,50,100,.10); --stroke-strong:rgba(20,50,100,.16);
+  --shadow-sm:0 8px 28px -10px rgba(0,60,140,.22); --spring:cubic-bezier(.32,.72,.24,1);
+  --ink2:#5b6472; --ink3:#8a94a6;
+  --ease:cubic-bezier(.22,1,.36,1); --pop:cubic-bezier(.34,1.56,.64,1);
+}
+html[data-theme="dark"]{ --bg:#000000; --bg2:#04101f; --ink:#f4f7fc; --muted:#a7b2c5;
+  --accent:#2997ff; --accent2:#4dabff; --line:rgba(244,247,252,.18); --glass:rgba(16,24,42,.55);
+  --glass-strong:rgba(20,30,52,.82); --stroke:rgba(140,180,255,.14); --stroke-strong:rgba(140,180,255,.24);
+  --shadow-sm:0 8px 28px -10px rgba(0,0,0,.6); --ink2:#a7b2c5; --ink3:#6d7a90; }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .6s var(--ease),color .6s var(--ease)}
+::selection{background:var(--accent);color:#fff}
+.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.01em}
+.scribble{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;color:var(--yellow-deep)}
+.micro{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* grain visível por cima de tudo (Descola) */
+.grain{position:fixed;inset:-120px;z-index:60;pointer-events:none;opacity:.6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -2.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -3.2 0 0 0 0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  background-size:200px 200px;animation:grainFlow 7s linear infinite;will-change:transform}
+html[data-theme="dark"] .grain{opacity:.7}
+html[data-theme="dark"] .hero-name{text-shadow:0 4px 44px rgba(0,0,0,.55)}
+@keyframes grainFlow{0%{transform:translate3d(0,0,0)}12.5%{transform:translate3d(-30px,18px,0)}25%{transform:translate3d(20px,-38px,0)}
+  37.5%{transform:translate3d(-44px,-14px,0)}50%{transform:translate3d(34px,30px,0)}62.5%{transform:translate3d(-14px,44px,0)}
+  75%{transform:translate3d(40px,-24px,0)}87.5%{transform:translate3d(-26px,-34px,0)}100%{transform:translate3d(0,0,0)}}
+/* luz que segue o mouse (Descola) */
+.cursor-light{position:fixed;width:560px;height:560px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(255,214,10,.20),rgba(56,189,248,.14) 42%,rgba(0,113,227,.06) 62%,transparent 72%);
+  transform:translate(-50%,-50%);left:50%;top:30%;mix-blend-mode:screen}
+
+/* ---------- preloader ---------- */
+#preloader{position:fixed;inset:0;z-index:200;background:var(--accent);color:#fff;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:transform .9s var(--ease),border-radius .9s var(--ease)}
+#preloader.done{transform:translateY(-102%);border-bottom-left-radius:48px;border-bottom-right-radius:48px}
+#preloader .mono{font-size:clamp(72px,16vw,150px);font-weight:900;letter-spacing:-.06em;line-height:.9;
+  animation:monoIn 1s var(--pop) both}
+#preloader .mono em{font-family:Georgia,serif;font-weight:400;font-style:normal}
+@keyframes monoIn{from{transform:scale(.6) rotate(-6deg);opacity:0;filter:blur(14px)}to{transform:none;opacity:1;filter:none}}
+#preloader .load{animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.45;letter-spacing:.22em}to{opacity:1;letter-spacing:.34em}}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:flex-start;
+  justify-content:space-between;padding:18px clamp(16px,3vw,40px);pointer-events:none}
+header>*{pointer-events:auto}
+.wordmark{line-height:.86;font-size:clamp(20px,2.4vw,30px);text-transform:uppercase;color:var(--ink);transition:color .45s ease}
+header.on-dark .wordmark{color:#f4f7fc}
+.head-right{display:flex;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px 20px;border-radius:999px;
+  box-shadow:0 12px 30px rgba(0,113,227,.35);transition:transform .35s var(--pop),box-shadow .35s}
+.pill:hover{transform:scale(1.08) rotate(-1.5deg);box-shadow:0 18px 40px rgba(0,113,227,.45)}
+.wordmark .serif{display:block;font-size:1.06em}
+.wordmark b{display:block;font-weight:900;letter-spacing:-.02em}
+/* ---------- Dynamic Island + menu de três risquinhos (igualzinho ao Descola) ---------- */
+.island-wrap{position:fixed;left:50%;top:max(env(safe-area-inset-top,0px),12px);
+  transform:translateX(-50%);z-index:150;display:flex;align-items:center;justify-content:center;gap:10px;
+  animation:islandDrop .55s cubic-bezier(.32,1.35,.36,1) .05s both}
+@keyframes islandDrop{from{transform:translateX(-50%) translateY(-34px) scale(.92);opacity:0;filter:blur(4px)}
+  to{transform:translateX(-50%) translateY(0) scale(1);opacity:1;filter:blur(0)}}
+.dynamic-island{--island-spring:cubic-bezier(.32,1.45,.36,1);position:relative;display:flex;align-items:center;gap:2px;
+  width:138px;height:44px;padding:5px 6px;margin:0;cursor:pointer;border-radius:999px;border:1px solid var(--stroke);
+  background:var(--glass-strong);color:var(--ink);font:inherit;
+  backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:width .68s var(--island-spring),height .55s var(--island-spring),border-radius .55s var(--island-spring),background .55s ease,box-shadow .55s ease,transform .35s var(--island-spring),border-color .55s ease;
+  overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
+html[data-theme="dark"] .dynamic-island{box-shadow:var(--shadow-sm),0 0 34px -10px rgba(41,151,255,.35),inset 0 1px 0 rgba(255,255,255,.10)}
+.dynamic-island::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(180px circle at var(--btn-mx,50%) var(--btn-my,50%),rgba(255,255,255,.75),rgba(125,211,252,.25) 45%,transparent 70%);
+  transition:opacity .22s ease}
+.dynamic-island:hover::after{opacity:1}
+.dynamic-island:hover{transform:scale(1.03)}
+.dynamic-island:active{transform:scale(.96)}
+.dynamic-island:focus-visible{outline:3px solid rgba(0,113,227,.65);outline-offset:3px}
+.dynamic-island:hover,.dynamic-island:focus-visible,.dynamic-island.is-expanded{width:228px;height:50px}
+.dynamic-island::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.22) 48%,transparent 64%);
+  background-size:260% 100%;background-position:180% 0;opacity:0;transition:opacity .25s}
+.dynamic-island:hover::before,.dynamic-island.is-expanded::before{opacity:1;animation:islandSheen 1.1s cubic-bezier(.4,0,.2,1) both}
+@keyframes islandSheen{from{background-position:180% 0}to{background-position:-80% 0}}
+.island-cam{flex:none;width:11px;height:11px;border-radius:50%;margin:0 5px 0 3px;
+  background:radial-gradient(circle at 36% 34%,#7dd3fc 0 18%,#2563eb 45%,#0b2447 78%);
+  box-shadow:inset 0 0 3px rgba(125,211,252,.7),0 0 0 1px var(--stroke);transition:transform .5s var(--island-spring)}
+.dynamic-island.is-switching .island-cam{transform:scale(1.35)}
+.island-opt{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ink3);
+  position:relative;z-index:1;transition:color .45s ease,transform .55s var(--island-spring),filter .3s ease}
+.island-opt svg{width:19px;height:19px;display:block}
+.island-opt.sun svg,.island-opt.moon svg{transition:transform .7s var(--island-spring)}
+html[data-theme="light"] .island-opt.sun{color:#fff}
+html[data-theme="light"] .island-opt.sun svg{transform:rotate(0deg) scale(1.12);filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+html[data-theme="dark"] .island-opt.sun svg{transform:rotate(100deg) scale(.82)}
+html[data-theme="dark"] .island-opt.moon{color:#fff}
+html[data-theme="dark"] .island-opt.moon svg{transform:rotate(-14deg) scale(1.12);filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+html[data-theme="light"] .island-opt.moon svg{transform:rotate(50deg) scale(.82)}
+.island-thumb{position:absolute;top:5px;left:6px;width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(180deg,#2f9bff,#0071e3);
+  box-shadow:0 8px 18px -6px rgba(0,113,227,.6),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .68s var(--island-spring),background .5s ease,width .68s var(--island-spring),height .55s var(--island-spring),top .55s var(--island-spring);z-index:0}
+.dynamic-island:hover .island-thumb,.dynamic-island:focus-visible .island-thumb,.dynamic-island.is-expanded .island-thumb{top:8px}
+html[data-theme="light"] .island-thumb{transform:translateX(0)}
+html[data-theme="dark"] .island-thumb{transform:translateX(34px)}
+.island-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-align:left;
+  font-size:.86rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+  max-width:0;opacity:0;transform:translateX(-8px);filter:blur(4px);
+  transition:max-width .6s var(--island-spring),opacity .4s ease .08s,transform .55s var(--island-spring),filter .4s ease}
+.dynamic-island:hover .island-label,.dynamic-island:focus-visible .island-label,.dynamic-island.is-expanded .island-label{
+  max-width:118px;opacity:1;transform:none;filter:blur(0)}
+.island-label small{display:block;font-size:.66rem;font-weight:600;color:var(--ink2);letter-spacing:.02em;line-height:1.15}
+.dynamic-island.is-switching{animation:islandPulse .65s var(--island-spring) both}
+@keyframes islandPulse{0%{transform:scale(1)}35%{transform:scale(1.07,.93)}65%{transform:scale(.98,1.03)}100%{transform:scale(1)}}
+.island-status-dot{flex:none;width:7px;height:7px;border-radius:50%;margin-right:7px;
+  background:#ffd60a;box-shadow:0 0 10px rgba(255,214,10,.9);transition:background .5s ease,box-shadow .5s ease}
+html[data-theme="dark"] .island-status-dot{background:#7dd3fc;box-shadow:0 0 10px rgba(125,211,252,.95)}
+/* três risquinhos — outra ilha, totalmente redonda, ao lado da Dynamic Island */
+.menu-btn{position:relative;flex:none;z-index:1;width:44px;height:44px;min-height:44px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;color:var(--ink);font:inherit;padding:0;
+  background:var(--glass-strong);border:1px solid var(--stroke);
+  backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .35s var(--spring),box-shadow .3s ease,background .4s ease,border-color .3s ease;
+  overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.menu-btn::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(120px circle at var(--btn-mx,50%) var(--btn-my,50%),rgba(255,255,255,.75),rgba(125,211,252,.25) 45%,transparent 70%);
+  transition:opacity .22s ease}
+.menu-btn:hover::after{opacity:1}
+html[data-theme="dark"] .menu-btn{box-shadow:var(--shadow-sm),0 0 34px -10px rgba(41,151,255,.35),inset 0 1px 0 rgba(255,255,255,.10)}
+.menu-btn:hover{transform:scale(1.08)}
+.menu-btn:active{transform:scale(.92)}
+.menu-btn:focus-visible{outline:3px solid rgba(0,113,227,.55);outline-offset:3px}
+.menu-btn[aria-expanded="true"]{border-color:var(--stroke-strong);box-shadow:0 18px 50px -18px rgba(0,60,140,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+.menu-btn svg{width:20px;height:20px}
+.menu-btn .l1,.menu-btn .l2,.menu-btn .l3{transition:transform .45s var(--spring),opacity .3s ease;transform-origin:center}
+.menu-btn[aria-expanded="true"] .l1{transform:translateY(5.2px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .l2{opacity:0;transform:scaleX(.3)}
+.menu-btn[aria-expanded="true"] .l3{transform:translateY(-5.2px) rotate(-45deg)}
+/* opções do menu — painel centralizado, logo abaixo das ilhas */
+.drawer-backdrop{position:fixed;inset:0;z-index:135;border:0;padding:0;cursor:pointer;
+  background:rgba(2,10,20,.38);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:fadeIn .35s ease both}
+.drawer-backdrop[hidden]{display:none!important}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.drawer{position:fixed;left:50%;top:calc(max(env(safe-area-inset-top,0px),12px) + 58px);z-index:140;
+  width:min(372px,calc(100vw - 32px));max-height:calc(100dvh - 96px);
+  padding:20px 18px calc(18px + max(env(safe-area-inset-bottom,0px),0px));
+  background:var(--glass-strong);border:1px solid var(--stroke);border-radius:30px;color:var(--ink);
+  backdrop-filter:blur(28px) saturate(1.7);-webkit-backdrop-filter:blur(28px) saturate(1.7);
+  box-shadow:0 30px 60px -22px rgba(0,20,50,.45),inset 0 1px 0 rgba(255,255,255,.45);
+  transform:translate(-50%,-14px) scale(.95);transform-origin:top center;opacity:0;
+  transition:transform .55s cubic-bezier(.32,1.2,.3,1),opacity .35s ease,visibility 0s .55s;
+  display:flex;flex-direction:column;gap:12px;overflow-y:auto;visibility:hidden}
+.drawer.open{transform:translate(-50%,0) scale(1);opacity:1;visibility:visible;
+  transition:transform .55s cubic-bezier(.32,1.2,.3,1),opacity .3s ease,visibility 0s 0s}
+.drawer.open .drawer-item{animation:menuItemIn .55s cubic-bezier(.32,1.2,.3,1) backwards;animation-delay:calc(var(--mi,0)*60ms + 60ms)}
+@keyframes menuItemIn{from{opacity:0;transform:translateY(10px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+.drawer-head{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:2px 40px 8px}
+.drawer-head b{display:block;font-size:1.28rem;font-weight:800;letter-spacing:-.02em}
+.drawer-head span{color:var(--ink2);font-size:.9rem}
+.drawer-head .icon-btn{position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.drawer-item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--ink);
+  padding:15px 14px;border-radius:22px;border:1px solid var(--stroke);
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:all .35s var(--spring)}
+.drawer-item:hover{transform:translateY(-2px);border-color:var(--stroke-strong);box-shadow:var(--shadow-sm)}
+.drawer-item:active{transform:scale(.98)}
+.drawer-item .drawer-ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(145deg,#38bdf8,#0071e3);box-shadow:0 10px 20px -8px rgba(0,113,227,.55),inset 0 1px 0 rgba(255,255,255,.35);
+  font-weight:900;font-size:19px}
+.drawer-item .drawer-txt{flex:1;min-width:0}
+.drawer-item .drawer-txt b{display:block;font-size:1.05rem;letter-spacing:-.015em}
+.drawer-item .drawer-txt small{color:var(--ink2);font-size:.85rem}
+.drawer-item .drawer-go{flex:none;color:var(--ink3);font-size:18px;font-weight:900;transition:all .3s var(--spring)}
+.drawer-item:hover .drawer-go{transform:translateX(2px);color:var(--accent)}
+@media(max-width:640px){
+  .dynamic-island{width:128px;height:42px}
+  .dynamic-island:hover,.dynamic-island:focus-visible,.dynamic-island.is-expanded{width:212px;height:48px}
+  .menu-btn{width:42px;height:42px;min-height:42px}
+  .island-wrap{gap:8px}
+  .drawer{top:calc(max(env(safe-area-inset-top,0px),12px) + 54px)}
+}
+
+/* fundos com curvas topográficas + blobs */
+.topo{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.topo svg{position:absolute;inset:-10%;width:120%;height:120%;opacity:.5}
+.blob{position:absolute;border-radius:46% 54% 62% 38%/52% 44% 56% 48%;filter:blur(2px);
+  animation:morph 14s ease-in-out infinite alternate}
+@keyframes morph{from{border-radius:46% 54% 62% 38%/52% 44% 56% 48%;transform:rotate(0deg) scale(1)}
+  to{border-radius:62% 38% 44% 56%/40% 60% 42% 58%;transform:rotate(24deg) scale(1.14)}}
+
+/* ---------- hero ---------- */
+.hero-wrap{height:230vh;position:relative;background:var(--dark)}
+.hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.hero-panel{position:absolute;inset:0;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%);
+  display:flex;align-items:center;justify-content:center;will-change:transform,border-radius;overflow:hidden}
+.hero-name{position:relative;z-index:3;text-align:center;text-transform:uppercase;line-height:.82;pointer-events:none}
+.hero-name .l1{display:block;font-family:Georgia,serif;font-size:clamp(54px,14.5vw,235px);letter-spacing:.02em}
+.hero-name .l2{display:block;font-weight:900;font-size:clamp(76px,19vw,305px);letter-spacing:-.035em}
+.hero-name .l2 i{font-style:normal;color:var(--yellow);text-shadow:0 0 26px rgba(255,214,10,.75)}
+.hero-card{position:absolute;z-index:2;width:min(340px,62vw);aspect-ratio:9/13;border-radius:36px;overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,50,120,.35);transform:rotate(-4deg);
+  background:linear-gradient(150deg,#0071e3,#38bdf8 55%,#7dd3fc)}
+.hero-card .inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:#fff}
+.hero-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-card .inner{z-index:2;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .tag{z-index:2}.ph>div:last-child{position:relative;z-index:2;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.hero-card .big{font-size:30px;font-weight:900;line-height:.95;text-transform:uppercase}
+.hero-card .shine{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);
+  animation:shine 3.4s var(--ease) infinite}
+@keyframes shine{0%{transform:translateX(-70%)}55%,100%{transform:translateX(70%)}}
+.hero-blob{position:absolute;z-index:4;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(0,113,227,.55),rgba(56,189,248,.25) 60%,transparent 72%);
+  transform:translate(-50%,-50%);animation:blobFade 1.6s var(--ease) forwards;mix-blend-mode:multiply}
+@keyframes blobFade{from{opacity:1;scale:.4}to{opacity:0;scale:1.6}}
+.corner-card{position:absolute;left:clamp(16px,3vw,40px);bottom:26px;z-index:5;max-width:300px;
+  border:1.5px solid var(--ink);padding:16px 18px 14px;background:var(--glass);backdrop-filter:blur(14px);
+  clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.corner-card .micro{color:var(--accent)}
+.corner-card p{font-weight:800;font-size:19px;line-height:1.15;margin-top:6px;text-transform:uppercase}
+.corner-card small{color:var(--muted);font-weight:600}
+.hero-tag{position:absolute;right:clamp(16px,3vw,40px);bottom:26px;z-index:5;text-align:right}
+.hero-tag .scribble{font-size:clamp(26px,4vw,44px);display:block;transform:rotate(-4deg)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:5;text-align:center;color:var(--muted)}
+.scroll-cue .arr{display:block;font-size:22px;animation:cue 1.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+.signature{position:absolute;z-index:6;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-5deg);
+  font-family:"Segoe Script","Bradley Hand",cursive;font-size:clamp(56px,12vw,175px);color:var(--yellow);
+  opacity:0;pointer-events:none;text-shadow:0 0 34px rgba(255,214,10,.65);white-space:nowrap}
+.marquee-lines{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:2vh;opacity:0;pointer-events:none}
+.marquee-lines .row{white-space:nowrap;font-weight:900;text-transform:uppercase;font-size:clamp(52px,10vw,150px);
+  line-height:.95;color:transparent;-webkit-text-stroke:1.5px rgba(125,211,252,.4)}
+.marquee-lines .row.fill{color:rgba(10,26,51,.85);-webkit-text-stroke:0}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="cursor-light" id="cursorLight"></div>
+
+<div id="preloader" aria-hidden="true">
+  <div class="mono"><em>D</em>F</div>
+  <div class="micro load">Load Design Fish</div>
+</div>
+
+<header>
+  <a class="wordmark" href="#top"><span class="serif">Design</span><b>Fish</b></a>
+  <div class="head-right">
+    <a class="pill" href="#hall">Motions ↩</a>
+  </div>
+</header>
+
+<!-- Dynamic Island + três risquinhos: conjunto centralizado no topo, igual ao Descola -->
+<div class="island-wrap">
+  <button type="button" class="dynamic-island" id="theme-island" role="switch" aria-checked="false" aria-label="Alternar entre modo claro e modo noturno" title="Alternar modo claro / noturno">
+    <span class="island-thumb" aria-hidden="true"></span>
+    <span class="island-opt sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg></span>
+    <span class="island-opt moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></span>
+    <span class="island-label" aria-hidden="true"><span id="island-label-text">Modo claro</span><small id="island-label-sub">Toque para escurecer</small></span>
+    <span class="island-status-dot" aria-hidden="true"></span>
+    <span class="island-cam" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-drawer" title="Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+  </button>
+</div>
+<button type="button" class="drawer-backdrop" id="drawer-backdrop" aria-label="Fechar menu" hidden></button>
+<nav class="drawer" id="site-drawer" aria-label="Navegação do portfólio" aria-hidden="true">
+  <div class="drawer-head">
+    <div><b>Design Fish</b><span>Para onde você quer ir?</span></div>
+    <button type="button" class="icon-btn" id="drawer-close" aria-label="Fechar menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <a class="drawer-item" href="#top" style="--mi:0"><span class="drawer-ic">D</span><span class="drawer-txt"><b>Início</b><small>O hero, com o showreel</small></span><span class="drawer-go">›</span></a>
+  <a class="drawer-item" href="#manifesto" style="--mi:1"><span class="drawer-ic" style="background:linear-gradient(145deg,#2563eb,#003a75)">M</span><span class="drawer-txt"><b>Manifesto</b><small>Quem é a Design Fish</small></span><span class="drawer-go">›</span></a>
+  <a class="drawer-item" href="#campanhas" style="--mi:2"><span class="drawer-ic" style="background:linear-gradient(145deg,#ffd60a,#e8a100);color:#111">C</span><span class="drawer-txt"><b>Campanhas &amp; Ofertas</b><small>Os dois lados do trabalho</small></span><span class="drawer-go">›</span></a>
+  <a class="drawer-item" href="#hall" style="--mi:3"><span class="drawer-ic" style="background:linear-gradient(145deg,#38bdf8,#0060d0)">★</span><span class="drawer-txt"><b>Hall of Fame</b><small>Os motions em destaque</small></span><span class="drawer-go">›</span></a>
+  <a class="drawer-item" href="#contato" style="--mi:4"><span class="drawer-ic" style="background:linear-gradient(145deg,#0a2a52,#000)">@</span><span class="drawer-txt"><b>Contato</b><small>Behance, Instagram e mais</small></span><span class="drawer-go">›</span></a>
+</nav>
+<style>
+/* ---------- manifesto ---------- */
+section{position:relative}
+.manifesto{background:var(--dark2);color:var(--off);padding:16vh clamp(18px,6vw,90px) 12vh;overflow:hidden}
+.manifesto .micro{color:var(--accent2);text-align:center;display:block;margin-bottom:5vh}
+.manifesto h2{text-align:center;text-transform:uppercase;line-height:.98;font-size:clamp(38px,7.4vw,116px);font-weight:900;letter-spacing:-.02em}
+.manifesto h2 .serif{color:var(--accent2);font-weight:400}
+.manifesto h2 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.manifesto h2 .line>span{display:inline-block;transform:translateY(115%) rotate(3deg);transition:transform 1s var(--ease)}
+.manifesto.in h2 .line>span{transform:none}
+.manifesto h2 .line:nth-child(2)>span{transition-delay:.09s}.manifesto h2 .line:nth-child(3)>span{transition-delay:.18s}
+.manifesto h2 .line:nth-child(4)>span{transition-delay:.27s}.manifesto h2 .line:nth-child(5)>span{transition-delay:.36s}
+.manifesto p{max-width:640px;margin:6vh auto 0;text-align:center;color:#a7b2c5;font-size:clamp(16px,2vw,20px);line-height:1.55}
+
+/* ---------- colagem parallax ---------- */
+.collage{padding:14vh clamp(16px,5vw,80px);overflow:hidden;background:var(--bg);transition:background .8s}
+.collage-grid{position:relative;max-width:1280px;margin:0 auto;min-height:150vh}
+.ph{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,40,100,.28);
+  display:flex;align-items:flex-end;padding:18px;color:#fff;will-change:transform}
+.ph .tag{position:absolute;top:-26px;left:4px;color:var(--muted)}
+.ph b{font-size:clamp(22px,3.4vw,42px);font-weight:900;text-transform:uppercase;line-height:.95}
+.ph small{display:block;font-weight:700;opacity:.85;margin-top:6px}
+.ph .shine{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.45) 50%,transparent 58%);animation:shine 4.2s var(--ease) infinite}
+.g1{background:linear-gradient(150deg,#0071e3,#38bdf8)}.g2{background:linear-gradient(150deg,#003a75,#0071e3)}
+.g3{background:linear-gradient(150deg,#e3efff,#7dd3fc);color:#071426}.g4{background:linear-gradient(150deg,#000,#0a2a52)}
+.g5{background:linear-gradient(150deg,#38bdf8,#bae6fd);color:#071426}.g6{background:linear-gradient(150deg,#0a1a33,#1d4ed8)}
+.quote{position:absolute;max-width:420px;font-family:Georgia,serif;font-size:clamp(24px,3.6vw,44px);line-height:1.15}
+.manifesto .scribble,footer .scribble{color:var(--yellow)}
+.quote .scribble{font-size:.8em;display:block;margin-top:10px;transform:rotate(-3deg)}
+
+/* ---------- campanhas / ofertas ---------- */
+.split{padding:15vh clamp(18px,6vw,90px);background:var(--bg);overflow:hidden}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);max-width:1280px;margin:0 auto}
+.split h3{text-transform:uppercase;line-height:.94;font-size:clamp(40px,5.4vw,84px);font-weight:900;letter-spacing:-.025em;position:relative}
+.split h3 .serif{display:block;font-weight:400;color:var(--accent)}
+.split h3 .scribble{position:absolute;right:.1em;top:-.62em;font-size:.5em;transform:rotate(-6deg);text-transform:none;letter-spacing:0}
+.split p{margin:26px 0 30px;color:var(--muted);font-size:18px;line-height:1.55;max-width:440px}
+.sq-btn{width:72px;height:72px;border-radius:20px;background:var(--accent);color:#fff;font-size:30px;font-weight:900;
+  box-shadow:0 16px 36px rgba(0,113,227,.4);transition:transform .4s var(--pop)}
+.sq-btn:hover{transform:scale(1.14) rotate(-6deg)}
+.reveal{opacity:0;transform:translateY(70px) scale(.97);filter:blur(8px);transition:all 1s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+
+/* ---------- hall ---------- */
+.hall{background:var(--dark);color:var(--off);padding:14vh clamp(16px,4vw,64px) 16vh;border-radius:0 0 64px 64px;overflow:hidden}
+.hall-head{display:grid;grid-template-columns:1.2fr .8fr;justify-content:space-between;align-items:end;gap:40px;max-width:1400px;margin:0 auto 8vh}
+.hall h2{text-transform:uppercase;line-height:.9;font-size:clamp(48px,8vw,124px);font-weight:900}
+.hall h2 .serif{display:block;color:var(--accent2);font-weight:400}
+.hall-head p{max-width:460px;color:#a7b2c5;font-size:18px;line-height:1.55}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.filters button{padding:11px 20px;border-radius:999px;border:1.5px solid rgba(244,247,252,.35);color:var(--off);
+  font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;transition:.35s var(--pop)}
+.filters button:hover{transform:scale(1.08)}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.hall-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:1400px;margin:0 auto}
+.card{position:relative;aspect-ratio:16/9;border-radius:28px;overflow:hidden;border:1.5px solid rgba(244,247,252,.22);
+  cursor:pointer;transition:transform .55s var(--pop),border-color .3s,opacity .45s,scale .45s;text-align:left;color:#fff;padding:0;background:#000}
+.card:nth-child(even){transform:translateY(56px)}
+.card:hover{border-color:var(--yellow);scale:1.03;z-index:3}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover video{transform:scale(1.05)}
+.card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 34%,transparent 62%,rgba(0,0,0,.55));pointer-events:none}
+.card .meta{position:absolute;top:16px;left:18px;z-index:3;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;
+  background:rgba(0,0,0,.45);backdrop-filter:blur(8px);padding:7px 12px;border-radius:999px}
+.card .meta em{font-style:normal;color:var(--yellow)}
+.card .play{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;width:66px;height:66px;border-radius:50%;
+  background:var(--yellow);color:#111;display:grid;place-items:center;font-size:23px;
+  box-shadow:0 16px 44px rgba(255,214,10,.5);transition:opacity .35s,scale .35s var(--pop)}
+.card.playing .play{opacity:0;scale:.6}
+.card .label{color:#fff;position:absolute;right:0;bottom:0;z-index:4;background:var(--dark);padding:12px 18px 12px 28px;
+  clip-path:polygon(26px 0,100% 0,100% 100%,0 100%);font-weight:900;text-transform:uppercase;font-size:15px;max-width:92%}
+.card .label em{font-style:normal;color:var(--yellow);margin-left:8px}
+.card.hide{display:none}
+.hall-foot{text-align:center;margin-top:15vh}
+.hall-foot .serif{font-size:clamp(24px,3.6vw,42px);display:block;margin-bottom:28px}
+
+/* marquee */
+.marquee{overflow:hidden;padding:44px 0;background:var(--bg)}
+.marquee .track{display:flex;gap:64px;width:max-content;animation:marq 26s linear infinite;
+  font-weight:900;text-transform:uppercase;font-size:clamp(22px,3vw,36px);white-space:nowrap}
+.marquee .track span{opacity:.85}.marquee .track i{color:var(--yellow-deep);font-style:normal}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* leque social */
+.social{padding:13vh 20px 10vh;text-align:center;background:linear-gradient(var(--bg),var(--bg2));overflow:hidden}
+.social h2{text-transform:uppercase;font-size:clamp(42px,7vw,100px);font-weight:900;line-height:.92}
+.social h2 .serif{display:block;color:var(--accent);font-weight:400}
+.fan{display:flex;justify-content:center;margin:8vh auto 2vh;height:380px;position:relative;max-width:900px}
+.fan .fc{overflow:hidden;background:#000;position:absolute;left:50%;top:0;width:190px;height:280px;margin-left:-95px;border-radius:28px;color:#fff;
+  display:flex;align-items:flex-end;padding:18px;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1;
+  box-shadow:0 30px 60px rgba(0,40,100,.3);transform-origin:50% 130%;transition:transform 1.1s var(--pop)}
+.fan .fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.social .links{position:relative;z-index:2;display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:56px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.social .links a{transition:.35s var(--pop);display:inline-block}
+.social .links a:hover{color:var(--accent);transform:scale(1.16) rotate(-2deg)}
+
+/* footer */
+footer{background:var(--accent);padding:0 12px 12px}
+.foot-panel{position:relative;background:var(--dark2);color:var(--off);border-radius:44px;overflow:hidden;
+  padding:12vh clamp(20px,6vw,90px) 7vh;text-align:center}
+.foot-panel h2{text-transform:uppercase;font-weight:900;line-height:.94;font-size:clamp(46px,9vw,138px);letter-spacing:-.02em}
+.foot-panel h2 .serif{color:var(--accent2);font-weight:400}
+.foot-cols{display:flex;justify-content:space-between;gap:30px;max-width:1100px;margin:9vh auto 0;text-align:left;flex-wrap:wrap}
+.foot-cols .micro{color:#7d8aa0;display:block;margin-bottom:16px}
+.foot-cols a{display:block;font-weight:900;text-transform:uppercase;font-size:clamp(20px,2.6vw,30px);line-height:1.35;transition:.35s var(--pop)}
+.foot-cols a:hover{color:var(--accent2);transform:translateX(10px)}
+.foot-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#fff;font-weight:700;padding:18px 14px 6px;font-size:14px}
+
+/* modal — player com opção de som */
+#modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.86);backdrop-filter:blur(16px);
+  display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .45s}
+#modal.open{opacity:1;pointer-events:auto}
+.modal-box{width:min(980px,96vw);color:#fff;transform:scale(.88) translateY(50px) rotate(-1.5deg);transition:transform .6s var(--pop)}
+#modal.open .modal-box{transform:none}
+.modal-video{position:relative;border-radius:30px;overflow:hidden;border:1.5px solid rgba(244,247,252,.25);
+  box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 80px -20px rgba(255,214,10,.35);background:#000}
+.modal-video video{display:block;width:100%;aspect-ratio:16/9;max-height:72svh;object-fit:contain;background:#000}
+.modal-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}
+.modal-bar .micro{color:var(--yellow)}
+.modal-bar b{font-size:clamp(24px,4vw,42px);font-weight:900;text-transform:uppercase;line-height:1;display:block}
+.sound-btn{margin-left:auto;display:inline-flex;align-items:center;gap:9px;background:var(--yellow);color:#111;
+  font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border-radius:999px;
+  box-shadow:0 14px 36px rgba(255,214,10,.4);transition:transform .35s var(--pop)}
+.sound-btn:hover{transform:scale(1.07)}
+.sound-btn.off{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:1.5px solid rgba(244,247,252,.35)}
+#modalClose{position:absolute;top:14px;right:14px;width:50px;height:50px;border-radius:50%;background:#fff;color:#111;
+  font-weight:900;font-size:19px;z-index:2;transition:transform .35s var(--pop)}
+#modalClose:hover{transform:rotate(90deg) scale(1.12)}
+
+@media(max-width:820px){
+  .hero-name .l1{font-size:16.5vw}.hero-name .l2{font-size:25vw}
+  .wordmark{font-size:17px}
+  .hero-card{width:56vw}
+  .pill{display:none}.scroll-cue{display:none}
+  .split-grid{grid-template-columns:1fr}
+  .hall-grid{grid-template-columns:1fr;gap:18px}
+  .card:nth-child(even){transform:none}
+  .collage-grid{min-height:265vh}
+  .quote{max-width:80vw;font-size:27px}
+  .ph1{left:0!important;top:1%!important;width:74vw!important}
+  .q1{right:0!important;left:auto!important;top:19%!important}
+  .ph2{right:0!important;top:31%!important;width:62vw!important}
+  .ph3{left:0!important;top:52%!important;width:86vw!important}
+  .q2{left:0!important;top:68%!important}
+  .ph4{right:0!important;top:78%!important;width:62vw!important}
+  .hall-head{grid-template-columns:1fr;gap:22px}
+  .hall h2{font-size:11.5vw}
+  .card .label{font-size:12px;padding:10px 12px 10px 22px}
+  .card .play{width:54px;height:54px;font-size:19px}
+  .corner-card{max-width:230px}.hero-tag{display:none}
+  .fan{height:270px}.fan .fc{width:140px;height:215px;margin-left:-70px;font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<main id="top">
+  <!-- HERO + encolhimento pinado -->
+  <div class="hero-wrap" id="heroWrap">
+    <div class="hero-sticky">
+      <div class="marquee-lines" id="marqueeLines">
+        <div class="row" data-dir="1">Motion • Campanhas • Ofertas • Motion • Campanhas •</div>
+        <div class="row fill" data-dir="-1">Design Fish • Motion Design • Design Fish •</div>
+        <div class="row" data-dir="1">Sempre em movimento • Sempre em movimento •</div>
+      </div>
+      <div class="hero-panel" id="heroPanel">
+        <div class="topo" aria-hidden="true">
+          <div class="blob" style="width:52vw;height:52vw;left:-14vw;top:-18vw;background:rgba(56,189,248,.16)"></div>
+          <div class="blob" style="width:40vw;height:40vw;right:-10vw;bottom:-14vw;background:rgba(0,113,227,.14);animation-delay:-6s"></div>
+          <svg viewBox="0 0 1200 800" preserveAspectRatio="none" fill="none" stroke="rgba(0,113,227,.16)" stroke-width="1.4">
+            <path d="M-50 650 C250 520 350 760 650 620 S1050 430 1260 560"/><path d="M-50 590 C260 460 380 700 680 560 S1060 370 1260 500"/>
+            <path d="M-50 530 C270 400 410 640 710 500 S1070 310 1260 440"/><path d="M-50 470 C280 340 440 580 740 440 S1080 250 1260 380"/>
+            <path d="M-50 410 C290 280 470 520 770 380 S1090 190 1260 320"/><path d="M-50 350 C300 220 500 460 800 320 S1100 130 1260 260"/>
+          </svg>
+        </div>
+        <div class="hero-card" id="heroCard">
+          <video autoplay muted loop playsinline preload="metadata" poster="motions/campanhas/posters/reinauguracao-dom-olivio.jpg">
+            <source src="motions/web/reinauguracao-dom-olivio.mp4" type="video/mp4">
+          </video>
+          <div class="shine"></div>
+          <div class="inner">
+            <span class="micro">▶ Em destaque</span>
+            <span class="big">Reinauguração<br>Dom Olívio</span>
+          </div>
+        </div>
+        <h1 class="hero-name" id="heroName">
+          <span class="l1">Design</span>
+          <span class="l2">Fish<i>.</i></span>
+        </h1>
+        <div class="corner-card">
+          <span class="micro">Agora</span>
+          <p>Dom Olívio / Boa</p>
+          <small>Motion design de campanhas e ofertas — desde 2026</small>
+        </div>
+        <div class="hero-tag">
+          <span class="scribble">motion designer!</span>
+          <span class="micro">Role pra ver ↓</span>
+        </div>
+        <div class="scroll-cue"><span class="micro">Scroll</span><span class="arr">↓</span></div>
+      </div>
+      <div class="signature" id="signature">Design Fish</div>
+    </div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="manifesto">
+    <span class="micro">✦ Manifesto ✦</span>
+    <h2>
+      <span class="line"><span><span class="serif">Oferta</span> boa</span></span>
+      <span class="line"><span>precisa ser</span></span>
+      <span class="line"><span><span class="serif">vista</span> em</span></span>
+      <span class="line"><span>movimento.</span></span>
+      <span class="line"><span>Eu faço <span class="serif">isso.</span></span></span>
+    </h2>
+    <p>Sou o Davi, designer gráfico e motion designer. Nos últimos meses, dentro do Dom Olívio e do Boa, transformei campanhas e ofertas em peças que param o dedo de quem está rolando o feed. Este site é a minha vitrine: tudo aqui se mexe porque é assim que eu penso design.</p>
+  </section>
+
+  <!-- COLAGEM PARALLAX -->
+  <section class="collage" id="collage">
+    <div class="collage-grid">
+      <div class="ph ph1 g2" data-speed="0.16" style="left:0;top:4%;width:min(420px,58vw);aspect-ratio:16/10">
+        <img src="motions/campanhas/posters/especial-de-natal-dom-olivio.jpg" alt="Especial de Natal" loading="lazy">
+        <span class="tag micro">Campanha · Dom Olívio</span><div class="shine"></div>
+        <div><b>Especial de Natal</b><small>Coral Azul e Branco</small></div>
+      </div>
+      <p class="quote q1" data-speed="0.08" style="right:2%;top:7%">“Não importa o tamanho da oferta. Importa o quanto ela se mexe.”<span class="scribble">— eu, provavelmente</span></p>
+      <div class="ph ph2 g3" data-speed="0.24" style="right:4%;top:36%;width:min(380px,52vw);aspect-ratio:16/10">
+        <img src="motions/ofertas/posters/black-friday-ofertas-boa.jpg" alt="Black Friday" loading="lazy">
+        <span class="tag micro">Oferta · Boa</span><div class="shine"></div>
+        <div><b>Black Friday</b><small>Ofertas que saltam</small></div>
+      </div>
+      <div class="ph ph3 g4" data-speed="0.12" style="left:6%;top:46%;width:min(470px,66vw);aspect-ratio:16/10">
+        <img src="motions/campanhas/posters/fim-de-ano-especial-boa.jpg" alt="Fim de Ano Especial" loading="lazy">
+        <span class="tag micro">Campanha · Boa</span><div class="shine"></div>
+        <div><b>Fim de Ano Especial</b><small>A ceia em movimento</small></div>
+      </div>
+      <p class="quote q2" data-speed="0.2" style="left:4%;top:74%">Três meses, dezenas de peças, um feed inteiro em movimento.<span class="scribble">e contando…</span></p>
+      <div class="ph ph4 g1" data-speed="0.28" style="right:10%;top:66%;width:min(380px,50vw);aspect-ratio:16/10">
+        <img src="motions/ofertas/posters/super-ofertas-boa.jpg" alt="Super Ofertas" loading="lazy">
+        <span class="tag micro">Oferta · Boa</span><div class="shine"></div>
+        <div><b>Super Ofertas</b><small>Preço que se lê em 2s</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPANHAS / OFERTAS -->
+  <section class="split" id="campanhas">
+    <div class="split-grid">
+      <div class="reveal">
+        <h3><span class="scribble">grandes!</span><span class="serif">Grandes</span>Campanhas</h3>
+        <p>Peças de lançamento, datas comemorativas e campanhas completas — conceito, ritmo e identidade em movimento do primeiro ao último frame.</p>
+        <button class="sq-btn" data-filter-go="campanha" aria-label="Ver campanhas">↩</button>
+      </div>
+      <div class="reveal">
+        <h3><span class="scribble">todo dia</span><span class="serif">Do dia a dia</span>Ofertas</h3>
+        <p>O motion do dia a dia que vende: preço que salta, produto que gira, urgência que se lê em dois segundos de feed.</p>
+        <button class="sq-btn" data-filter-go="oferta" aria-label="Ver ofertas">↩</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALL -->
+  <section class="hall" id="hall">
+    <div class="hall-head">
+      <h2>Motions<span class="serif">Hall of Fame</span></h2>
+      <div>
+        <p>13 motions de três meses de Dom Olívio e Boa — 8 campanhas e 5 ofertas. Passe o mouse pra ver a peça ganhar vida, clique pra assistir com som.</p>
+        <div class="filters" id="filters">
+          <button class="on" data-f="all">Todos · 13</button>
+          <button data-f="campanha">Campanhas · 8</button>
+          <button data-f="oferta">Ofertas · 5</button>
+        </div>
+      </div>
+    </div>
+    <div class="hall-grid" id="hallGrid"></div>
+    <div class="hall-foot">
+      <span class="serif">E isso é só o começo da temporada</span>
+      <a class="pill" href="#contato">Falar comigo ↩</a>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+
+  <!-- SOCIAL / LEQUE -->
+  <section class="social" id="social">
+    <span class="micro" style="color:var(--accent)">✦ Fora daqui ✦</span>
+    <h2 style="margin-top:18px">Me acha<span class="serif">por aí</span></h2>
+    <div class="fan" id="fan"></div>
+    <div class="links">
+      <a href="https://www.behance.net" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.instagram.com/design.fish_" target="_blank" rel="noopener">Instagram</a>
+      <a href="#contato">E-mail</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contato">
+  <div class="foot-panel">
+    <span class="scribble" style="font-size:clamp(28px,4vw,46px);display:block;transform:rotate(-3deg)">até logo!</span>
+    <h2>Sempre <span class="serif">em</span><br>movimento<span class="serif">.</span></h2>
+    <div class="foot-cols">
+      <div><span class="micro">Páginas</span>
+        <a href="#top">Início</a><a href="#manifesto">Manifesto</a><a href="#campanhas">Campanhas</a><a href="#hall">Hall</a>
+      </div>
+      <div><span class="micro">Segue lá</span>
+        <a href="https://www.behance.net" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.instagram.com/design.fish_" target="_blank" rel="noopener">Instagram</a>
+        <a href="#top">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bar"><span>© 2026 Design Fish · Davi Costa. Todos os motions reservados.</span><span class="micro">Feito em movimento</span></div>
+</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Player do motion">
+  <div class="modal-box">
+    <div class="modal-video">
+      <video id="modalVideo" playsinline loop preload="metadata"></video>
+      <button id="modalClose" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-bar">
+      <div><span class="micro" id="modalMeta">Campanha · 2026</span><b id="modalTitle">Motion</b></div>
+      <button class="sound-btn off" id="soundBtn" aria-pressed="false">🔇 Ativar som</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* preloader */
+window.addEventListener('load',()=>setTimeout(()=>$('#preloader').classList.add('done'),900));
+setTimeout(()=>$('#preloader').classList.add('done'),2600);
+
+/* Dynamic Island — mesmo comportamento do Descola */
+const island=$('#theme-island');
+function syncIsland(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  island.setAttribute('aria-checked',dark);
+  $('#island-label-text').textContent=dark?'Modo noturno':'Modo claro';
+  $('#island-label-sub').textContent=dark?'Toque para clarear':'Toque para escurecer';
+}
+island.onclick=()=>{
+  const h=document.documentElement;
+  h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';
+  syncIsland();
+  island.classList.remove('is-switching','is-expanded');void island.offsetWidth;
+  island.classList.add('is-switching','is-expanded');
+  clearTimeout(island._t);
+  island._t=setTimeout(()=>island.classList.remove('is-switching','is-expanded'),1400);
+};
+syncIsland();
+
+/* menu de três risquinhos — gaveta centralizada abaixo das ilhas, igual ao Descola */
+const drawer=$('#site-drawer'),backdrop=$('#drawer-backdrop'),menuBtn=$('#menu-btn');
+function setMenu(open){
+  drawer.classList.toggle('open',open);
+  drawer.setAttribute('aria-hidden',!open);
+  menuBtn.setAttribute('aria-expanded',open);
+  menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+  backdrop.hidden=!open;
+}
+menuBtn.onclick=()=>setMenu(!drawer.classList.contains('open'));
+backdrop.onclick=()=>setMenu(false);
+$('#drawer-close').onclick=()=>setMenu(false);
+$$('.drawer-item').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+/* luz do mouse dentro das ilhas de vidro, como nos botões do Descola */
+$$('.dynamic-island,.menu-btn').forEach(el=>el.addEventListener('pointermove',e=>{
+  const r=el.getBoundingClientRect();
+  el.style.setProperty('--btn-mx',((e.clientX-r.left)/r.width*100)+'%');
+  el.style.setProperty('--btn-my',((e.clientY-r.top)/r.height*100)+'%');
+}));
+
+/* luz do mouse + blobs líquidos no hero */
+const light=$('#cursorLight'), panel=$('#heroPanel');
+let mx=innerWidth/2,my=innerHeight/3,lx=mx,ly=my,lastBlob=0;
+addEventListener('pointermove',e=>{
+  mx=e.clientX;my=e.clientY;
+  const r=panel.getBoundingClientRect(), now=performance.now();
+  if(r.bottom>0&&r.top<innerHeight&&now-lastBlob>90){
+    lastBlob=now;
+    const b=document.createElement('div');b.className='hero-blob';
+    const s=90+Math.random()*130;b.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;width:${s}px;height:${s}px`;
+    panel.appendChild(b);setTimeout(()=>b.remove(),1650);
+  }
+},{passive:true});
+
+/* hall: os 13 motions reais */
+const works=[
+ ['Reinauguração','campanha','Dom Olívio','reinauguracao-dom-olivio','campanhas','7s'],
+ ['Semana do Halloween','campanha','Dom Olívio','semana-do-halloween-dom-olivio','campanhas','10s'],
+ ['Esquenta Black Friday','campanha','Dom Olívio','esquenta-black-friday-dom-olivio','campanhas','10s'],
+ ['Wine Week — O Selo','campanha','Dom Olívio','wine-week-dom-olivio-logo','campanhas','10s'],
+ ['Fim de Ano Especial','campanha','Boa','fim-de-ano-especial-boa','campanhas','15s'],
+ ['Black Friday','campanha','Boa','black-friday-boa','campanhas','10s'],
+ ['Wine Week — Vinhos 40% OFF','campanha','Dom Olívio','wine-week-dom-olivio-vinhos','campanhas','9s'],
+ ['Especial de Natal','campanha','Dom Olívio','especial-de-natal-dom-olivio','campanhas','13s'],
+ ['Black Friday — Ofertas','oferta','Boa','black-friday-ofertas-boa','ofertas','27s'],
+ ['A Melhor Feira da Cidade','oferta','Boa','melhor-feira-da-cidade-boa','ofertas','13s'],
+ ['Seleção de Ofertas — Feira','oferta','Dom Olívio','selecao-de-ofertas-feira-dom-olivio','ofertas','14s'],
+ ['Super Ofertas','oferta','Boa','super-ofertas-boa','ofertas','14s'],
+ ['Seleção de Ofertas','oferta','Dom Olívio','selecao-de-ofertas-dom-olivio','ofertas','14s']];
+$('#hallGrid').innerHTML=works.map(([t,cat,brand,slug,folder,dur])=>`
+ <button class="card" data-cat="${cat}" data-title="${t}" data-slug="${slug}"
+   data-meta="${cat==='campanha'?'Campanha':'Oferta'} · ${brand} · ${dur} · 2026" aria-label="Assistir ${t}">
+   <video muted loop playsinline preload="none" poster="motions/${folder}/posters/${slug}.jpg">
+     <source src="motions/web/${slug}.mp4" type="video/mp4">
+   </video>
+   <span class="shade"></span>
+   <span class="meta">${cat==='campanha'?'Campanha':'Oferta'} <em>· ${brand}</em></span>
+   <span class="play">▶</span>
+   <span class="label">${t}<em>${dur}</em></span>
+ </button>`).join('');
+
+/* cards tocam mudos no hover e quando entram na tela (celular) */
+$$('.card').forEach(c=>{
+  const v=c.querySelector('video');
+  const play=()=>{v.play().then(()=>c.classList.add('playing')).catch(()=>{})};
+  const stop=()=>{v.pause();c.classList.remove('playing')};
+  c.addEventListener('pointerenter',play);
+  c.addEventListener('pointerleave',stop);
+  c._play=play;c._stop=stop;
+});
+const cardIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting&&matchMedia('(hover:none)').matches)e.target._play();
+  else if(!e.isIntersecting)e.target._stop();
+}),{threshold:.55});
+$$('.card').forEach(c=>cardIO.observe(c));
+
+function setFilter(f){
+  $$('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  $$('.card').forEach(c=>{const hide=f!=='all'&&c.dataset.cat!==f;c.classList.toggle('hide',hide);if(hide)c._stop()});
+}
+$$('#filters button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+$$('[data-filter-go]').forEach(b=>b.onclick=()=>{setFilter(b.dataset.filterGo);
+  $('#hall').scrollIntoView({behavior:'smooth'});});
+
+/* modal player — abre mudo, som é opção do visitante */
+const modal=$('#modal'),modalVideo=$('#modalVideo'),soundBtn=$('#soundBtn');
+let soundOn=false;
+function syncSound(){
+  modalVideo.muted=!soundOn;
+  soundBtn.classList.toggle('off',!soundOn);
+  soundBtn.setAttribute('aria-pressed',soundOn);
+  soundBtn.textContent=soundOn?'🔊 Som ligado — desativar':'🔇 Ativar som';
+}
+soundBtn.onclick=()=>{soundOn=!soundOn;syncSound();if(soundOn)modalVideo.play().catch(()=>{})};
+function openModal(c){
+  $('#modalTitle').textContent=c.dataset.title;
+  $('#modalMeta').textContent=c.dataset.meta;
+  modalVideo.src='motions/web/'+c.dataset.slug+'.mp4';
+  syncSound();
+  modal.classList.add('open');
+  document.body.style.overflow='hidden';
+  modalVideo.play().catch(()=>{});
+}
+function closeModal(){
+  modal.classList.remove('open');
+  modalVideo.pause();modalVideo.removeAttribute('src');modalVideo.load();
+  document.body.style.overflow='';
+}
+$$('.card').forEach(c=>c.onclick=()=>openModal(c));
+$('#modalClose').onclick=closeModal;
+modal.onclick=e=>{if(e.target===modal)closeModal()};
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();setMenu(false)}
+  if((e.key==='m'||e.key==='M')&&modal.classList.contains('open'))soundBtn.click();
+});
+
+/* marquee */
+const words=['Dom Olívio','Boa','Campanhas','Ofertas','Motion Design','After Effects','Feed em movimento'];
+const seq=words.map(w=>`<span>${w}</span><i>✦</i>`).join('');
+$('#marqueeTrack').innerHTML=seq+seq;
+
+/* leque */
+const fanPosters=['especial-de-natal-dom-olivio','black-friday-ofertas-boa','reinauguracao-dom-olivio','fim-de-ano-especial-boa','semana-do-halloween-dom-olivio','super-ofertas-boa','esquenta-black-friday-dom-olivio'];
+const fanFolders=['campanhas','ofertas','campanhas','campanhas','campanhas','ofertas','campanhas'];
+$('#fan').innerHTML=fanPosters.map((p,i)=>`<div class="fc"><img src="motions/${fanFolders[i]}/posters/${p}.jpg" alt="" loading="lazy"></div>`).join('');
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
+$$('.reveal,.manifesto').forEach(el=>io.observe(el));
+const fanIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  $$('#fan .fc').forEach((c,i)=>{const d=i-3;
+    c.style.transform=`rotate(${d*11}deg) translateY(${Math.abs(d)*26}px)`;});
+}),{threshold:.3});
+fanIO.observe($('#fan'));
+
+/* scroll: encolhimento pinado, assinatura, marquee, parallax — com lerp pra fluidez */
+const wrap=$('#heroWrap'),name=$('#heroName'),card=$('#heroCard'),sig=$('#signature'),lines=$('#marqueeLines');
+let target=0,current=0;
+function frame(){
+  target=scrollY;current+=(target-current)*.09;
+  const y=current;
+  lx+=(mx-lx)*.08;ly+=(my-ly)*.08;
+  light.style.left=lx+'px';light.style.top=ly+'px';
+
+  /* header recolore conforme a seção, como no site do Lando */
+  const darkSecs=$$('.manifesto,.hall,footer');
+  const onDark=darkSecs.some(el=>{const r=el.getBoundingClientRect();return r.top<70&&r.bottom>70});
+  const heroDark=y>innerHeight*.85&&y<wrap.offsetHeight-innerHeight*.4;
+  document.querySelector('header').classList.toggle('on-dark',onDark||heroDark||document.documentElement.dataset.theme==='dark');
+
+  const total=wrap.offsetHeight-innerHeight;
+  const p=clamp(y/total,0,1);               /* progresso do hero pinado */
+  const shrink=clamp((p-.08)/.55,0,1);
+  const s=1-shrink*.34;
+  panel.style.transform=`scale(${s})`;
+  panel.style.borderRadius=(shrink*56)+'px';
+  name.style.transform=`translate(${(mx/innerWidth-.5)*-26}px,${(my/innerHeight-.5)*-16}px)`;
+  card.style.transform=`rotate(${-4+shrink*7}deg) translate(${(mx/innerWidth-.5)*30}px,${(my/innerHeight-.5)*20-shrink*40}px) scale(${1-shrink*.12})`;
+  lines.style.opacity=shrink;
+  $$('#marqueeLines .row').forEach(r=>{
+    r.style.transform=`translateX(${(p*46-23)*+r.dataset.dir}%)`;});
+  const sigP=clamp((p-.55)/.35,0,1);
+  sig.style.opacity=sigP;
+  sig.style.clipPath=`inset(0 ${(1-sigP)*100}% 0 0)`;
+  sig.style.transform=`translate(-50%,-50%) rotate(-5deg) scale(${.9+sigP*.15})`;
+
+  $$('[data-speed]').forEach(el=>{
+    const r=el.parentElement.getBoundingClientRect();
+    const off=(innerHeight-r.top)*+el.dataset.speed;
+    el.style.transform=`translateY(${-off*.35}px)`;
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
