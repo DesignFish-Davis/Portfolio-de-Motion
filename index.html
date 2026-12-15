@@ -444,6 +444,59 @@ footer{background:var(--accent);padding:0 12px 12px}
   .card .play{width:54px;height:54px;font-size:19px}
   .corner-card{max-width:230px}.hero-tag{display:none}
   .fan{height:270px}.fan .fc{width:140px;height:215px;margin-left:-70px;font-size:17px}
+
+  .only-mob{display:none}
+  /* ---- ajustes só do celular (desktop intocado) ---- */
+  .only-desk{display:none}.only-mob{display:inline}
+  .wordmark{font-size:15px}
+  /* hero: sobe a composição, rosto aparece, card do canto menor */
+  .hero-name{transform:translateY(-13vh)}
+  .hero-card{width:60vw;transform:rotate(-4deg) translateY(-13vh)}
+  .hero-card img{object-position:68% 18%}
+  .corner-card{left:16px;bottom:18px;max-width:248px;padding:13px 15px 11px}
+  .corner-card p{font-size:16px}
+  .corner-card small{font-size:13px}
+  /* manifesto: respiro menor */
+  .manifesto{padding:12vh 18px 10vh}
+  .manifesto p{font-size:16.5px;margin-top:5vh}
+  /* colagem: sem buracos pretos, sem título duplicado sobre a capa */
+  .collage{padding:9vh 16px}
+  .collage-grid{min-height:192vh}
+  .ph1{top:0!important;width:82vw!important}
+  .q1{top:16.5%!important}
+  .ph2{top:28%!important;width:72vw!important}
+  .ph3{top:45%!important;width:92vw!important}
+  .q2{top:59%!important}
+  .ph4{top:69%!important;width:72vw!important}
+  .ph>div:last-child{display:none}
+  .ph .tag{top:12px;left:12px;background:rgba(0,0,0,.52);color:#fff;padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+  .quote{font-size:25px}
+  /* campanhas/ofertas: mais compacto */
+  .split{padding:10vh 18px}
+  .split-grid{gap:64px}
+  .split p{font-size:16.5px;margin:18px 0 22px}
+  .sq-btn{width:60px;height:60px;border-radius:17px;font-size:24px}
+  .split h3 .scribble{right:0;top:-.52em}
+  /* hall: cabeçalho e filtros proporcionais */
+  .hall{padding:10vh 16px 12vh;border-radius:0 0 44px 44px}
+  .hall-head p{font-size:16px}
+  .filters button{padding:10px 16px;font-size:12px}
+  .card .meta{top:12px;left:12px;font-size:10px;padding:6px 10px}
+  .card .label{font-size:11px}
+  .hall-foot{margin-top:9vh}
+  /* social/leque */
+  .social{padding:10vh 16px 8vh}
+  .fan{height:300px;margin-top:6vh}
+  .fan .fc{width:150px;height:225px;margin-left:-75px}
+  .social .links{gap:22px;font-size:13px;margin-top:40px}
+  /* rodapé */
+  .foot-panel{padding:9vh 20px 6vh;border-radius:34px}
+  .foot-panel h2{font-size:12.5vw}
+  .foot-cols{margin-top:6vh;gap:36px}
+  .foot-cols a{font-size:22px}
+  /* player */
+  .modal-bar b{font-size:22px}
+  .sound-btn{padding:12px 16px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -556,7 +609,7 @@ footer{background:var(--accent);padding:0 12px 12px}
     <div class="hall-head">
       <h2>Motions<span class="serif">Hall of Fame</span></h2>
       <div>
-        <p>13 motions de três meses de Dom Olívio e Boa — 8 campanhas e 5 ofertas. Passe o mouse pra ver a peça ganhar vida, clique pra assistir com som.</p>
+        <p>13 motions de três meses de Dom Olívio e Boa — 8 campanhas e 5 ofertas. <span class="only-desk">Passe o mouse pra ver a peça ganhar vida, clique pra assistir com som.</span><span class="only-mob">Os motions tocam sozinhos ao rolar — toque num card pra assistir com som.</span></p>
         <div class="filters" id="filters">
           <button class="on" data-f="all">Todos · 13</button>
           <button data-f="campanha">Campanhas · 8</button>
