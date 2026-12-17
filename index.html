@@ -609,11 +609,12 @@ footer{background:var(--accent);padding:0 12px 12px}
     <div class="hall-head">
       <h2>Motions<span class="serif">Hall of Fame</span></h2>
       <div>
-        <p>13 motions de três meses de Dom Olívio e Boa — 8 campanhas e 5 ofertas. <span class="only-desk">Passe o mouse pra ver a peça ganhar vida, clique pra assistir com som.</span><span class="only-mob">Os motions tocam sozinhos ao rolar — toque num card pra assistir com som.</span></p>
+        <p>15 motions de três meses de Dom Olívio e Boa — 8 campanhas, 5 ofertas e 2 institucionais. <span class="only-desk">Passe o mouse pra ver a peça ganhar vida, clique pra assistir com som.</span><span class="only-mob">Os motions tocam sozinhos ao rolar — toque num card pra assistir com som.</span></p>
         <div class="filters" id="filters">
-          <button class="on" data-f="all">Todos · 13</button>
+          <button class="on" data-f="all">Todos · 15</button>
           <button data-f="campanha">Campanhas · 8</button>
           <button data-f="oferta">Ofertas · 5</button>
+          <button data-f="institucional">Institucionais · 2</button>
         </div>
       </div>
     </div>
@@ -733,8 +734,10 @@ addEventListener('pointermove',e=>{
   }
 },{passive:true});
 
-/* hall: os 13 motions reais */
+/* hall: os 15 motions reais */
 const works=[
+ ['Clube +Amigo','institucional','Dom Olívio','clube-mais-amigo-dom-olivio','institucionais','37s'],
+ ['Todo Dia é Dia de Desconto','institucional','Dom Olívio','todo-dia-e-dia-de-desconto-dom-olivio','institucionais','23s'],
  ['Reinauguração','campanha','Dom Olívio','reinauguracao-dom-olivio','campanhas','7s'],
  ['Semana do Halloween','campanha','Dom Olívio','semana-do-halloween-dom-olivio','campanhas','10s'],
  ['Esquenta Black Friday','campanha','Dom Olívio','esquenta-black-friday-dom-olivio','campanhas','10s'],
@@ -750,12 +753,12 @@ const works=[
  ['Seleção de Ofertas','oferta','Dom Olívio','selecao-de-ofertas-dom-olivio','ofertas','14s']];
 $('#hallGrid').innerHTML=works.map(([t,cat,brand,slug,folder,dur])=>`
  <button class="card" data-cat="${cat}" data-title="${t}" data-slug="${slug}"
-   data-meta="${cat==='campanha'?'Campanha':'Oferta'} · ${brand} · ${dur} · 2026" aria-label="Assistir ${t}">
+   data-meta="${cat==='campanha'?'Campanha':cat==='oferta'?'Oferta':'Institucional'} · ${brand} · ${dur} · 2026" aria-label="Assistir ${t}">
    <video muted loop playsinline preload="none" poster="motions/${folder}/posters/${slug}.jpg">
      <source src="motions/web/${slug}.mp4" type="video/mp4">
    </video>
    <span class="shade"></span>
-   <span class="meta">${cat==='campanha'?'Campanha':'Oferta'} <em>· ${brand}</em></span>
+   <span class="meta">${cat==='campanha'?'Campanha':cat==='oferta'?'Oferta':'Institucional'} <em>· ${brand}</em></span>
    <span class="play">▶</span>
    <span class="label">${t}<em>${dur}</em></span>
  </button>`).join('');
