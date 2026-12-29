@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="dark" data-mode="motion">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -248,6 +248,33 @@ html[data-theme="dark"] .menu-btn{box-shadow:var(--shadow-sm),0 0 34px -10px rgb
   line-height:.95;color:transparent;-webkit-text-stroke:1.5px rgba(125,211,252,.4)}
 .marquee-lines .row.fill{color:rgba(10,26,51,.85);-webkit-text-stroke:0}
 </style>
+
+<style>
+/* ---------- ilha Motion / Design: dois mundos, só escuro ---------- */
+.dynamic-island{width:206px}
+.dynamic-island:hover,.dynamic-island:focus-visible,.dynamic-island.is-expanded{width:262px}
+.island-opt{width:84px;height:32px;border-radius:999px;font-size:12.5px;font-weight:900;
+  letter-spacing:.1em;text-transform:uppercase;transition:color .45s ease,transform .55s var(--island-spring)}
+.island-thumb{width:84px;border-radius:999px;left:6px}
+html[data-mode="motion"] .island-thumb{transform:translateX(0)}
+html[data-mode="design"] .island-thumb{transform:translateX(86px)}
+html[data-mode="motion"] .opt-motion{color:#fff;transform:scale(1.05)}
+html[data-mode="design"] .opt-design{color:#fff;transform:scale(1.05)}
+html[data-mode="motion"] #design,html[data-mode="motion"] #trajetoria{display:none}
+html[data-mode="design"] #manifesto,html[data-mode="design"] #collage,
+html[data-mode="design"] #campanhas,html[data-mode="design"] #hall{display:none}
+html[data-mode="motion"] .drawer-item[data-world="design"],
+html[data-mode="design"] .drawer-item[data-world="motion"]{display:none}
+main{transition:opacity .38s ease,transform .38s ease,filter .38s ease}
+body.mode-switching main{opacity:0;transform:translateY(26px) scale(.985);filter:blur(10px)}
+@media(max-width:820px){
+  .dynamic-island{width:188px}
+  .dynamic-island:hover,.dynamic-island:focus-visible,.dynamic-island.is-expanded{width:246px}
+  .island-opt{width:75px;font-size:11px}
+  .island-thumb{width:75px}
+  html[data-mode="design"] .island-thumb{transform:translateX(77px)}
+}
+</style>
 </head>
 <body>
 <div class="grain"></div>
@@ -267,11 +294,11 @@ html[data-theme="dark"] .menu-btn{box-shadow:var(--shadow-sm),0 0 34px -10px rgb
 
 <!-- Dynamic Island + três risquinhos: conjunto centralizado no topo, igual ao Descola -->
 <div class="island-wrap">
-  <button type="button" class="dynamic-island" id="theme-island" role="switch" aria-checked="true" aria-label="Alternar entre modo claro e modo noturno" title="Alternar modo claro / noturno">
+  <button type="button" class="dynamic-island" id="theme-island" role="switch" aria-checked="true" aria-label="Alternar entre os mundos Motion e Design" title="Motion / Design">
     <span class="island-thumb" aria-hidden="true"></span>
-    <span class="island-opt sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg></span>
-    <span class="island-opt moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></span>
-    <span class="island-label" aria-hidden="true"><span id="island-label-text">Modo noturno</span><small id="island-label-sub">Toque para clarear</small></span>
+    <span class="island-opt opt-motion" aria-hidden="true">Motion</span>
+    <span class="island-opt opt-design" aria-hidden="true">Design</span>
+    <span class="island-label" aria-hidden="true"><span id="island-label-text">Mundo Motion</span><small id="island-label-sub">Toque para ver Design</small></span>
     <span class="island-status-dot" aria-hidden="true"></span>
     <span class="island-cam" aria-hidden="true"></span>
   </button>
@@ -288,9 +315,10 @@ html[data-theme="dark"] .menu-btn{box-shadow:var(--shadow-sm),0 0 34px -10px rgb
     </button>
   </div>
   <a class="drawer-item" href="#top" style="--mi:0"><span class="drawer-ic">D</span><span class="drawer-txt"><b>Início</b><small>O hero, com o showreel</small></span><span class="drawer-go">›</span></a>
-  <a class="drawer-item" href="#manifesto" style="--mi:1"><span class="drawer-ic" style="background:linear-gradient(145deg,#2563eb,#003a75)">M</span><span class="drawer-txt"><b>Manifesto</b><small>Quem é a Design Fish</small></span><span class="drawer-go">›</span></a>
-  <a class="drawer-item" href="#campanhas" style="--mi:2"><span class="drawer-ic" style="background:linear-gradient(145deg,#ffd60a,#e8a100);color:#111">C</span><span class="drawer-txt"><b>Campanhas &amp; Ofertas</b><small>Os dois lados do trabalho</small></span><span class="drawer-go">›</span></a>
-  <a class="drawer-item" href="#hall" style="--mi:3"><span class="drawer-ic" style="background:linear-gradient(145deg,#38bdf8,#0060d0)">★</span><span class="drawer-txt"><b>Hall of Fame</b><small>Os motions em destaque</small></span><span class="drawer-go">›</span></a>
+  <a class="drawer-item" data-world="motion" href="#manifesto" style="--mi:1"><span class="drawer-ic" style="background:linear-gradient(145deg,#2563eb,#003a75)">M</span><span class="drawer-txt"><b>Manifesto</b><small>Quem é a Design Fish</small></span><span class="drawer-go">›</span></a>
+  <a class="drawer-item" data-world="motion" href="#campanhas" style="--mi:2"><span class="drawer-ic" style="background:linear-gradient(145deg,#ffd60a,#e8a100);color:#111">C</span><span class="drawer-txt"><b>Campanhas &amp; Ofertas</b><small>Os dois lados do trabalho</small></span><span class="drawer-go">›</span></a>
+  <a class="drawer-item" data-world="motion" href="#hall" style="--mi:3"><span class="drawer-ic" style="background:linear-gradient(145deg,#38bdf8,#0060d0)">★</span><span class="drawer-txt"><b>Hall of Fame</b><small>Os motions em destaque</small></span><span class="drawer-go">›</span></a>
+  <a class="drawer-item" data-world="design" href="#design" style="--mi:4"><span class="drawer-ic" style="background:linear-gradient(145deg,#0071e3,#38bdf8)">✦</span><span class="drawer-txt"><b>Além do Motion</b><small>Projetos, trajetória e skills</small></span><span class="drawer-go">›</span></a>
   <a class="drawer-item" href="#contato" style="--mi:4"><span class="drawer-ic" style="background:linear-gradient(145deg,#0a2a52,#000)">@</span><span class="drawer-txt"><b>Contato</b><small>Behance, Instagram e mais</small></span><span class="drawer-go">›</span></a>
 </nav>
 <style>
@@ -525,7 +553,7 @@ footer{background:var(--accent);padding:0 12px 12px}
           <div class="shine"></div>
           <div class="inner">
             <span class="micro">✦ Design Fish</span>
-            <span class="micro" style="font-size:12px">Davi Costa · Motion Designer</span>
+            <span class="micro" id="heroRole" style="font-size:12px">Davi Costa · Motion Designer</span>
           </div>
         </div>
         <h1 class="hero-name" id="heroName">
@@ -534,11 +562,11 @@ footer{background:var(--accent);padding:0 12px 12px}
         </h1>
         <div class="corner-card">
           <span class="micro">Agora</span>
-          <p>Dom Olívio / Boa</p>
-          <small>Motion design de campanhas e ofertas — desde 2026</small>
+          <p id="cornerTitle">Dom Olívio / Boa</p>
+          <small id="cornerSub">Motion design de campanhas e ofertas — desde 2026</small>
         </div>
         <div class="hero-tag">
-          <span class="scribble">motion designer!</span>
+          <span class="scribble" id="heroScribble">motion designer!</span>
           <span class="micro">Role pra ver ↓</span>
         </div>
         <div class="scroll-cue"><span class="micro">Scroll</span><span class="arr">↓</span></div>
@@ -625,6 +653,209 @@ footer{background:var(--accent);padding:0 12px 12px}
     </div>
   </section>
 
+<style>
+/* ---------- além do motion: projetos de design ---------- */
+.design-sec{background:var(--bg);padding:14vh clamp(16px,4vw,64px) 12vh;overflow:hidden}
+.design-sec .head{max-width:1400px;margin:0 auto 7vh}
+.design-sec .micro{color:var(--accent)}
+.design-sec h2{text-transform:uppercase;line-height:.94;font-size:clamp(44px,7vw,110px);font-weight:900;letter-spacing:-.025em;margin-top:16px}
+.design-sec h2 .serif{display:block;font-weight:400;color:var(--accent)}
+.design-sec .head p{margin-top:22px;color:var(--muted);font-size:18px;line-height:1.55;max-width:640px}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1400px;margin:0 auto}
+.proj{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;display:block;color:#fff;
+  box-shadow:0 30px 70px rgba(0,40,100,.28);transition:transform .6s var(--pop)}
+.proj:nth-child(3n+2){transform:translateY(34px)}
+.proj:hover{transform:translateY(-8px) rotate(-.6deg)}
+.proj:nth-child(3n+2):hover{transform:translateY(24px) rotate(-.6deg)}
+.proj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.proj:hover img{transform:scale(1.07)}
+.proj .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(0,8,24,.78))}
+.proj .meta{position:absolute;top:14px;left:14px;z-index:2;font-size:10.5px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;background:rgba(0,0,0,.45);padding:7px 11px;border-radius:999px;backdrop-filter:blur(8px)}
+.proj .meta em{font-style:normal;color:var(--yellow)}
+.proj .label{position:absolute;left:0;bottom:0;z-index:2;background:var(--dark);color:var(--off);
+  font-weight:900;text-transform:uppercase;font-size:15px;line-height:1.1;padding:13px 20px 13px 26px;
+  clip-path:polygon(26px 0,100% 0,100% 100%,0 100%,0 26px)}
+.proj .label em{display:block;font-style:normal;color:var(--yellow);font-size:11px;letter-spacing:.14em;margin-top:4px}
+.design-foot{max-width:1400px;margin:9vh auto 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.design-foot .serif{font-size:clamp(24px,3.4vw,42px);color:var(--accent)}
+
+/* ---------- trajetória ---------- */
+.traj{background:var(--dark2);color:var(--off);padding:14vh clamp(16px,4vw,64px) 13vh;border-radius:64px 64px 0 0;overflow:hidden}
+.traj .head{max-width:1400px;margin:0 auto 8vh}
+.traj .micro{color:var(--accent2)}
+.traj h2{text-transform:uppercase;line-height:.94;font-size:clamp(44px,7vw,110px);font-weight:900;letter-spacing:-.025em;margin-top:16px}
+.traj h2 .serif{display:block;font-weight:400;color:var(--accent2)}
+.traj-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(34px,5vw,84px);max-width:1400px;margin:0 auto}
+.traj h3{font-size:13px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow);margin-bottom:28px}
+.job{border-top:1.5px solid rgba(125,211,252,.28);padding:22px 0 24px;position:relative}
+.job:last-child{border-bottom:1.5px solid rgba(125,211,252,.28)}
+.job .when{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}
+.job h4{font-size:clamp(22px,2.6vw,32px);font-weight:900;text-transform:uppercase;line-height:1.05;margin:8px 0 4px}
+.job .where{font-weight:700;color:#a7b2c5}
+.job p{margin-top:10px;color:#a7b2c5;line-height:1.55;font-size:15.5px;max-width:560px}
+.job .now{display:inline-block;background:var(--yellow);color:#111;font-size:10.5px;font-weight:900;
+  letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.edu{border-top:1.5px solid rgba(125,211,252,.28);padding:18px 0}
+.edu:last-of-type{border-bottom:1.5px solid rgba(125,211,252,.28)}
+.edu .when{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}
+.edu h4{font-size:20px;font-weight:900;text-transform:uppercase;margin:6px 0 2px}
+.edu .where{font-weight:700;color:#a7b2c5;font-size:14.5px}
+.cursos{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.curso{display:flex;justify-content:space-between;gap:14px;background:rgba(41,151,255,.1);
+  border:1.5px solid rgba(125,211,252,.25);border-radius:18px;padding:14px 18px;font-weight:800}
+.curso span{color:#a7b2c5;font-weight:600;text-align:right}
+.skills{display:flex;flex-wrap:wrap;gap:10px;max-width:1400px;margin:8vh auto 0}
+.skills span{border:1.5px solid rgba(125,211,252,.4);color:var(--off);border-radius:999px;
+  padding:10px 18px;font-weight:800;font-size:14px;transition:all .35s var(--pop)}
+.skills span:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-3px) rotate(-2deg)}
+.avals{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1400px;margin:6vh auto 0}
+.aval{background:rgba(41,151,255,.08);border:1.5px solid rgba(125,211,252,.22);border-radius:26px;padding:26px}
+.aval .stars{color:var(--yellow);font-size:20px;letter-spacing:4px;text-shadow:0 0 18px rgba(255,214,10,.5)}
+.aval b{display:block;font-size:19px;margin-top:14px}
+.aval span{color:#a7b2c5;font-size:14.5px;line-height:1.45;display:block;margin-top:3px}
+@media(max-width:820px){
+  .design-sec{padding:10vh 16px 9vh}
+  .design-sec .head p{font-size:16px}
+  .proj-grid{grid-template-columns:1fr;gap:18px}
+  .proj:nth-child(3n+2){transform:none}
+  .proj .label{font-size:13px}
+  .traj{padding:10vh 16px 10vh;border-radius:44px 44px 0 0}
+  .traj-grid{grid-template-columns:1fr;gap:56px}
+  .avals{grid-template-columns:1fr}
+  .design-foot{margin-top:7vh}
+}
+</style>
+
+<!-- ALÉM DO MOTION: projetos de design do Behance -->
+<section class="design-sec" id="design">
+  <div class="head reveal">
+    <span class="micro">✦ Design gráfico &amp; social media</span>
+    <h2>Além do<span class="serif">motion</span></h2>
+    <p>Antes do play, vem a marca. Identidades visuais, social media e peças autorais — os projetos mais fortes do meu Behance, direto da fonte.</p>
+  </div>
+  <div class="proj-grid">
+    <a class="proj reveal" href="https://www.behance.net/gallery/257703417/Identidade-visual-Tratto" target="_blank" rel="noopener">
+      <img src="assets/projetos/tratto.jpg" alt="Identidade visual Tratto" loading="lazy">
+      <span class="shade"></span>
+      <span class="meta">Identidade visual <em>· Behance</em></span>
+      <span class="label">Tratto<em>Marcenaria · 2026</em></span>
+    </a>
+    <a class="proj reveal" href="https://www.behance.net/gallery/247588501/Identidade-Visual-e-Social-Midia-Secretariado" target="_blank" rel="noopener">
+      <img src="assets/projetos/secretariado.jpg" alt="Identidade visual e social media Secretariado" loading="lazy">
+      <span class="shade"></span>
+      <span class="meta">Identidade + Social <em>· Behance</em></span>
+      <span class="label">Secretariado<em>Marca completa · 2026</em></span>
+    </a>
+    <a class="proj reveal" href="https://www.behance.net/gallery/247255341/Portfolio-Social-Midia-Agencia-Levon" target="_blank" rel="noopener">
+      <img src="assets/projetos/levon-social.jpg" alt="Portfólio de social media da Agência Levon" loading="lazy">
+      <span class="shade"></span>
+      <span class="meta">Social media <em>· Behance</em></span>
+      <span class="label">Agência Levon<em>Posts &amp; campanhas · 2026</em></span>
+    </a>
+    <a class="proj reveal" href="https://www.behance.net/gallery/237523725/Identidade-Visual-Mecanica-Alwan" target="_blank" rel="noopener">
+      <img src="assets/projetos/alwan.jpg" alt="Identidade visual Mecânica Alwan" loading="lazy">
+      <span class="shade"></span>
+      <span class="meta">Identidade visual <em>· Behance</em></span>
+      <span class="label">Mecânica Alwan<em>Logo &amp; adesivos · 2025</em></span>
+    </a>
+    <a class="proj reveal" href="https://www.behance.net/gallery/232385741/Visual-Identity-Lariquita-Gifts" target="_blank" rel="noopener">
+      <img src="assets/projetos/lariquita.jpg" alt="Identidade visual Lariquita Presentes" loading="lazy">
+      <span class="shade"></span>
+      <span class="meta">Identidade visual <em>· Behance</em></span>
+      <span class="label">Lariquita Presentes<em>Logo &amp; personagem · 2025</em></span>
+    </a>
+    <a class="proj reveal" href="https://www.behance.net/gallery/232384571/T-shirt-Design-The-7-Pains" target="_blank" rel="noopener">
+      <img src="assets/projetos/sete-dores.jpg" alt="Estampa de camiseta As 7 dores" loading="lazy">
+      <span class="shade"></span>
+      <span class="meta">Peça autoral <em>· Behance</em></span>
+      <span class="label">As 7 Dores<em>T-shirt design · 2024</em></span>
+    </a>
+  </div>
+  <div class="design-foot reveal">
+    <span class="serif">Tem mais 10 projetos por lá</span>
+    <a class="pill" href="https://www.behance.net/designfishdavis" target="_blank" rel="noopener">Ver tudo no Behance ↩</a>
+  </div>
+</section>
+
+<!-- TRAJETÓRIA -->
+<section class="traj" id="trajetoria">
+  <div class="head reveal">
+    <span class="micro">✦ Experiência, formação e skills</span>
+    <h2>Minha<span class="serif">trajetória</span></h2>
+  </div>
+  <div class="traj-grid">
+    <div class="reveal">
+      <h3>Experiência</h3>
+      <div class="job">
+        <span class="when">2026 — hoje</span>
+        <h4>Motion &amp; Social Media<span class="now">Atual</span></h4>
+        <div class="where">Dom Olívio / Boa · Jundiaí, SP</div>
+        <p>Motions de campanhas, ofertas e peças institucionais para as duas marcas — é o trabalho que você acabou de ver no Hall of Fame, aqui em cima.</p>
+      </div>
+      <div class="job">
+        <span class="when">04/2025 — 07/2025</span>
+        <h4>Auxiliar de Marketing Digital</h4>
+        <div class="where">Az Acessórios · Jundiaí, SP</div>
+        <p>Criação e edição de imagens de produtos para anúncios e campanhas digitais, com Photoshop e IA. Peças para redes sociais, e-commerce e performance, com foco em estética, conversão e padronização da marca.</p>
+      </div>
+      <div class="job">
+        <span class="when">10/2024 — 04/2025</span>
+        <h4>Estagiário em Design Gráfico</h4>
+        <div class="where">Geniality Software · Jundiaí, SP</div>
+        <p>Identidades visuais e materiais para redes sociais e anúncios: logos, posts e campanhas, com apoio em marketing digital e branding para clientes de vários segmentos.</p>
+      </div>
+      <div class="job">
+        <span class="when">02/2024 — 10/2024</span>
+        <h4>Estagiário em Marketing Digital</h4>
+        <div class="where">New Masters · Jundiaí, SP</div>
+        <p>Identidades visuais e layouts para landing pages, anúncios e infoprodutos, com produção de peças para redes sociais, materiais promocionais e suporte a lançamentos e funis de venda.</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3>Educação</h3>
+      <div class="edu">
+        <span class="when">2026 — atual</span>
+        <h4>Pós em Design Gráfico</h4>
+        <div class="where">EBAC · EAD — UX/UI e produtos digitais</div>
+      </div>
+      <div class="edu">
+        <span class="when">2024 — 2026</span>
+        <h4>Design Gráfico</h4>
+        <div class="where">Unianchieta · Jundiaí, SP</div>
+      </div>
+      <h3 style="margin-top:44px">Cursos</h3>
+      <div class="cursos">
+        <div class="curso">Venda Todo Santo Dia <span>Leandro Ladeira</span></div>
+        <div class="curso">Light Copy <span>Leandro Ladeira</span></div>
+        <div class="curso">Stories 10x <span>Leandro Ladeira</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="skills reveal">
+    <span>Photoshop</span><span>Illustrator</span><span>Figma</span><span>After Effects</span>
+    <span>Branding</span><span>Logo Design</span><span>Social Media</span><span>Motion Design</span>
+    <span>Framer</span><span>Peças Físicas</span><span>Trello</span><span>Excel</span>
+  </div>
+  <div class="avals">
+    <div class="aval reveal">
+      <div class="stars">★★★★★</div>
+      <b>Leonardo Marietti</b>
+      <span>CEO e criador da Agência Levon</span>
+    </div>
+    <div class="aval reveal">
+      <div class="stars">★★★★★</div>
+      <b>Regina Célia</b>
+      <span>Colaboradora das Faculdades Trilógicas de São Paulo</span>
+    </div>
+    <div class="aval reveal">
+      <div class="stars">★★★★★</div>
+      <b>Fabio José</b>
+      <span>Cirurgião Dentista</span>
+    </div>
+  </div>
+</section>
+
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
 
@@ -638,6 +869,7 @@ footer{background:var(--accent);padding:0 12px 12px}
       <a href="https://descola-designtools.vercel.app/" target="_blank" rel="noopener">Descola — ferramentas gratuitas</a>
       <a href="https://www.instagram.com/design.fish_" target="_blank" rel="noopener">Instagram</a>
       <a href="https://wa.me/5511942934876?text=Oi%2C%20Davi!%20Vi%20seu%20portf%C3%B3lio%20de%20motion%20da%20Design%20Fish." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.linkedin.com/in/davischioser/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </section>
 </main>
@@ -685,22 +917,46 @@ setTimeout(()=>$('#preloader').classList.add('done'),2600);
 
 /* Dynamic Island — mesmo comportamento do Descola */
 const island=$('#theme-island');
+const worlds={
+  motion:{label:'Mundo Motion',sub:'Toque para ver Design',role:'Davi Costa · Motion Designer',
+    corner:'Dom Olívio / Boa',cornerSub:'Motion design de campanhas e ofertas — desde 2026',scribble:'motion designer!'},
+  design:{label:'Mundo Design',sub:'Toque para ver Motion',role:'Davi Costa · Designer Gráfico',
+    corner:'Identidade & Social',cornerSub:'Branding, social media e peças que vendem',scribble:'designer gráfico!'}
+};
 function syncIsland(){
-  const dark=document.documentElement.dataset.theme==='dark';
-  island.setAttribute('aria-checked',dark);
-  $('#island-label-text').textContent=dark?'Modo noturno':'Modo claro';
-  $('#island-label-sub').textContent=dark?'Toque para clarear':'Toque para escurecer';
+  const mode=document.documentElement.dataset.mode,w=worlds[mode];
+  island.setAttribute('aria-checked',mode==='design');
+  $('#island-label-text').textContent=w.label;
+  $('#island-label-sub').textContent=w.sub;
+  $('#heroRole').textContent=w.role;
+  $('#cornerTitle').textContent=w.corner;
+  $('#cornerSub').textContent=w.cornerSub;
+  $('#heroScribble').textContent=w.scribble;
+}
+function setMode(mode,animate=true){
+  const h=document.documentElement;
+  if(h.dataset.mode===mode){syncIsland();return;}
+  const apply=()=>{
+    h.dataset.mode=mode;syncIsland();
+    history.replaceState(null,'','#'+mode);
+    scrollTo(0,0);
+    document.body.classList.remove('mode-switching');
+  };
+  if(animate){document.body.classList.add('mode-switching');setTimeout(apply,390);}
+  else apply();
 }
 island.onclick=()=>{
-  const h=document.documentElement;
-  h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';
-  syncIsland();
+  setMode(document.documentElement.dataset.mode==='motion'?'design':'motion');
   island.classList.remove('is-switching','is-expanded');void island.offsetWidth;
   island.classList.add('is-switching','is-expanded');
   clearTimeout(island._t);
   island._t=setTimeout(()=>island.classList.remove('is-switching','is-expanded'),1400);
 };
+if(location.hash==='#design')document.documentElement.dataset.mode='design';
 syncIsland();
+/* chama atenção pra ilha na chegada */
+setTimeout(()=>{island.classList.add('is-expanded');
+  setTimeout(()=>island.classList.remove('is-expanded'),1900);},1500);
 
 /* menu de três risquinhos — gaveta centralizada abaixo das ilhas, igual ao Descola */
 const drawer=$('#site-drawer'),backdrop=$('#drawer-backdrop'),menuBtn=$('#menu-btn');
